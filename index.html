@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Calon Guru SIT Ar Rahmah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
+
+    <style>
+        :root { 
+            --primary: #4e73df; 
+            --success: #1cc88a; 
+            --warning: #f6c23e; 
+            --danger: #e74a3b;
+            --dark: #5a5c69; 
+            --light: #f8f9fc; 
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+        }
+
+        body { 
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: var(--light); 
+            margin: 0; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; 
+        }
+        
+        .content-wrapper {
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .page { display: none; padding: 20px; box-sizing: border-box; }
+        .page.active { display: block; }
+        .hidden { display: none !important; }
+
+        /* ==================== 1. PORTAL / DASHBOARD STYLE ==================== */
+        .portal-container { max-width: 500px; margin: 80px auto 20px auto; background: white; padding: 40px; border-radius: 20px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .portal-logo { font-size: 3.5rem; color: var(--primary); margin-bottom: 15px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+        .btn-portal { width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 10px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-portal-siswa { background: var(--gradient); color: white; }
+        .btn-portal:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        .global-footer { 
+            text-align: center; 
+            color: #858796; 
+            font-size: 0.85rem; 
+            padding: 20px; 
+            font-weight: 500; 
+            background: transparent;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: auto;
+        }
+
+        /* ==================== 2. ADMIN PANEL STYLE ==================== */
+        .admin-container { max-width: 950px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .input-options { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .opt-card { border: 2px solid #eee; padding: 20px; border-radius: 12px; text-align: center; cursor: pointer; transition: 0.3s; }
+        .opt-card:hover { border-color: var(--primary); background: #f8faff; }
+        .upload-section { background: #eef2ff; border: 2px dashed var(--primary); padding: 30px; text-align: center; border-radius: 10px; display: none; margin-bottom: 20px; cursor: pointer; }
+        .input-group { margin-bottom: 15px; padding: 20px; border: 1px solid #eee; border-radius: 10px; position: relative; background: #fff; border-left: 5px solid var(--primary); }
+        
+        .admin-textarea { width: 100%; height: 80px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; resize: vertical; box-sizing: border-box; font-family: inherit; margin-bottom: 5px; }
+        .admin-soal-preview { background: #fcfcfc; border: 1px dashed #ccc; padding: 12px; border-radius: 8px; margin-top: 5px; margin-bottom: 10px; font-size: 1.1rem; color: #333; min-height: 24px; line-height: 1.6; white-space: pre-wrap; unicode-bidi: plaintext; }
+
+        .img-preview { max-width: 250px; display: block; margin: 10px 0; border-radius: 5px; border: 1px solid #ddd; display: none; }
+        .btn { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .btn-add { background: var(--primary); color: white; }
+        .btn-save-soal { background: var(--success); color: white; width: 100%; font-size: 1.1rem; margin-top: 30px; padding: 15px; box-shadow: 0 4px 12px rgba(28, 200, 138, 0.3); }
+        .remove-soal { position: absolute; top: 10px; right: 10px; color: #e74a3b; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+        
+        .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; background: white; padding: 15px; border-radius: 10px; border: 2px solid #ddd; max-height: 150px; overflow-y: auto; }
+        .checkbox-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; }
+        .checkbox-item input { cursor: pointer; width: 16px; height: 16px; }
+
+        /* MONITORING PANEL STYLES */
+        .monitor-panel { background: #f8f9fc; border: 1px solid #e3e6f0; border-radius: 12px; padding: 20px; margin-bottom: 25px; }
+        .monitor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 15px; }
+        .monitor-card { background: white; border-radius: 8px; padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; border-left: 4px solid #ddd; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .monitor-card.filled { border-left-color: var(--success); }
+        .monitor-card.empty { border-left-color: var(--danger); }
+        .monitor-card .class-info { display: flex; flex-direction: column; }
+        .monitor-card .class-name { font-weight: 600; font-size: 0.95rem; color: #333; }
+        .monitor-card .status-badge { font-size: 0.75rem; margin-top: 2px; font-weight: 500; }
+        .status-badge.yes { color: var(--success); }
+        .status-badge.no { color: var(--danger); }
+        .btn-view-draf { background: #eef2ff; color: var(--primary); border: none; padding: 5px 10px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; font-weight: 600; }
+
+        /* ==================== 3. SISWA / EXAM STYLE ==================== */
+        header { background: var(--gradient); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; margin: -20px -20px 20px -20px; }
+        .exam-container { display: grid; grid-template-columns: 1fr 300px; gap: 20px; max-width: 1200px; margin: auto; width: 100%; }
+        .exam-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); min-height: 450px; box-sizing: border-box;}
+        .q-image-container { text-align: center; margin-bottom: 20px; background: #fafafa; border: 1px solid #eee; border-radius: 10px; padding: 15px; display: none; }
+        .q-image-container img { max-width: 100%; max-height: 350px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        .question-text { font-size: 1.25rem; font-weight: 500; margin-bottom: 20px; color: var(--dark); line-height: 1.8; white-space: pre-wrap; }
+        
+        .siswa-textarea { width: 100%; height: 180px; padding: 15px; border: 2px solid #e3e6f0; border-radius: 10px; font-family: inherit; font-size: 1.1rem; resize: none; box-sizing: border-box; transition: 0.3s; }
+        .siswa-textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
+        
+        .custom-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid #ddd; border-radius: 10px; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: all 0.3s ease; }
+        select.custom-input { appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234e73df' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; cursor: pointer; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 25px; gap: 10px; }
+        .btn-prev { background: #eaecf4; color: var(--dark); }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-flag { background: var(--warning); color: white; }
+        .btn-submit { background: var(--success); color: white; width: 100%; margin-top: 15px; }
+        .sidebar { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); height: fit-content; box-sizing: border-box;}
+        .grid-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 15px; }
+        .grid-item { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: #eaecf4; border-radius: 5px; cursor: pointer; font-size: 0.85rem; font-weight: bold; position: relative; }
+        .grid-item.active { border: 2px solid var(--primary); color: var(--primary); background: white; }
+        .grid-item.answered { background: var(--success); color: white; }
+        .grid-item.flagged::after { content: "\f024"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; top: -5px; right: -5px; color: var(--warning); font-size: 10px; }
+
+        /* ==================== 4. DASHBOARD PENILAIAN STYLE ==================== */
+        .table-container { width: 100%; overflow-x: auto; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-top: 20px; }
+        .score-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        .score-table th { background: #f4f6f9; padding: 15px; color: var(--dark); font-weight: 600; border-bottom: 2px solid #e3e6f0; }
+        .score-table td { padding: 15px; border-bottom: 1px solid #e3e6f0; color: #4e5154; }
+        .score-table tr:hover { background-color: #f8f9fc; }
+        
+        /* Modal Popup Pop-up Koreksi */
+        .modal-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+        .modal-box { background: white; width: 90%; max-width: 750px; max-height: 85vh; border-radius: 16px; padding: 25px; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .modal-body { overflow-y: auto; flex: 1; margin: 15px 0; padding-right: 5px; }
+        .jawaban-container-box { background: #f8f9fc; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .number-badge { font-weight: bold; color: var(--primary); font-size: 0.85rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        @media (max-width: 768px) { .exam-container { grid-template-columns: 1fr; } .sidebar { order: -1; } .input-options { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="content-wrapper">
+
+    <div id="page-portal" class="page active">
+        <div class="portal-container">
+            <!-- Pemicu ketuk ganda pada ikon topi toga -->
+            <div class="portal-logo" id="icon-toga-portal" onclick="deteksiKetukGandaToga()">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2>Tes Calon Guru Ar-Rahmah</h2>
+            <p style="color: #666; margin-bottom: 30px;">Silakan pilih hak akses masuk sistem</p>
+            
+            <button class="btn-portal btn-portal-siswa" onclick="navigateTo('page-siswa-auth')">
+                <i class="fas fa-user-edit"></i> Masuk sebagai calon Guru
+            </button>
+            <!-- Tombol Admin sudah dihapus dari sini agar rahasia dan aman -->
+        </div>
+    </div>
+
+    <div id="page-admin" class="page">
+        <div class="admin-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin: 0; color: var(--primary);"><i class="fas fa-tools"></i> Panel Kerja Admin</h2>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn" style="background: #e67e22; color: white;" onclick="bukaHalamanPenilaianLangsung()">
+                        <i class="fas fa-star"></i> Rekap & Koreksi Nilai
+                    </button>
+                    <button class="btn" style="background: #858796; color: white;" onclick="navigateTo('page-portal')">Keluar</button>
+                </div>
+            </div>
+
+            <div style="background: #fff; margin-bottom: 15px;">
+                <label style="font-weight: 600; font-size: 0.95rem; display:block; margin-bottom: 5px;">1. Pilih Kategori Guru Terlebih Dahulu:</label>
+                <select id="admin-subject" class="custom-input" onchange="refreshMonitoringPanel()">
+                    <option value="Guru Al-Qur'an">Guru Al-Qur'an</option>
+                    <option value="Guru BK">Guru BK</option>
+                    <option value="Guru Kelas">Guru Kelas</option>
+                    <option value="Guru TK">Guru TK</option>
+                </select>
+            </div>
+
+            <div class="monitor-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div style="font-weight: 600; font-size: 1rem; color: #333; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-chart-bar" style="color: var(--primary);"></i> 
+                        <span>Informasi Soal Yang Terinput (<span id="text-mapel-aktif" style="color: var(--primary);">Guru Al-Qur'an</span>)</span>
+                    </div>
+                    <button class="btn" style="background: var(--danger); color: white; font-size: 0.8rem; padding: 6px 12px;" onclick="kosongkanLembarMapelAktif()">
+                        <i class="fas fa-eraser"></i> Kosongkan Lembar Soal Guru Ini
+                    </button>
+                </div>
+                <p style="margin: 5px 0 0 0; font-size: 0.85rem; color: #666;">Indikator status pengisian soal untuk setiap kelas dari Database:</p>
+                
+                <div class="monitor-grid" id="monitor-grid-container">
+                     <div style="padding:10px; color:#888;"><i class="fas fa-spinner fa-spin"></i> Menyimpan status bank soal dari server cloud...</div>
+                </div>
+            </div>
+
+            <div style="background: #f0f4f8; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                <label style="font-weight: 600; font-size: 0.9rem; display:block; margin-bottom: 8px;">2. Centang Semua Unit Pengunggahan (Bisa Pilih > 1 Unit):</label>
+                <div class="checkbox-grid" id="admin-class-container">
+                    <label class="checkbox-item"><input type="checkbox" value="Paud Ar-Rahmah" class="admin-class-checkbox"> Paud Ar-Rahmah</label>
+                    <label class="checkbox-item"><input type="checkbox" value="SDIT Ar-Rahmah" class="admin-class-checkbox"> SDIT Ar-Rahmah</label>
+                    <label class="checkbox-item"><input type="checkbox" value="SMPIT Ar-Rahmah" class="admin-class-checkbox"> SMPIT Ar-Rahmah</label>
+                    <label class="checkbox-item"><input type="checkbox" value="SMAIT Ar-Rahmah" class="admin-class-checkbox"> SMAIT Ar-Rahmah</label>
+                </div>
+                <button id="btn-load-cloud" class="btn" style="background: #4e73df; color: white; width:100%; margin-top:12px; font-size:0.8rem;" onclick="muatDrafBerdasarkanCentangPertama()">🔍 Muat Draf Terakhir dari Server (Dari Kelas Tercentang Pertama)</button>
+            </div>
+
+            <div class="input-options">
+                <div class="opt-card" onclick="showUploadSection()">
+                    <strong>📄 Import Soal dari Word (.docx)</strong>
+                </div>
+                <div class="opt-card" onclick="tambahSoalManual()">
+                    <strong>➕ Input Manual Satu per Satu</strong>
+                </div>
+            </div>
+
+            <div id="upload-area" class="upload-section" onclick="pemicuPilihFileWord()">
+                <strong>📁 Klik di Sini untuk Memilih File .docx</strong>
+                <input type="file" id="word-file" accept=".docx" style="display: none;" onchange="importDariWord(this)">
+            </div>
+
+            <div id="list-soal"></div>
+
+            <div id="action-buttons" class="hidden" style="margin-top: 20px; display: flex; gap: 10px;">
+                <button class="btn btn-add" onclick="tambahSoalManual()">+ Tambah Baris Soal</button>
+                <button class="btn" style="background: #e74a3b; color: white;" onclick="clearAllAdmin()">Kosongkan Lembar Ini</button>
+            </div>
+
+            <button id="btn-save-soal-cloud" class="btn btn-save-soal" onclick="simpanKeCloudMultiple()">💾 Simpan & Terapkan Soal ke Penyimpanan </button>
+        </div>
+    </div>
+
+    <div id="page-siswa-auth" class="page">
+        <div id="auth-modal" style="display: flex; align-items: center; justify-content: center; margin-top: 30px;">
+            <div style="background: white; padding: 40px; border-radius: 20px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                <h2 style="color: var(--primary); margin-bottom: 5px;">Data Peserta Tes</h2>
+                <p style="color: #888; font-size: 0.9rem; margin-bottom: 25px;">Pilih unit dan kategori guru dengan benar untuk memuat soal ujian</p>
+                
+                <input type="text" id="student-name" class="custom-input" placeholder="Nama Lengkap">
+                
+                <select id="student-class" class="custom-input">
+                    <option value="" disabled selected>-- Pilih Unit --</option>
+                    <option value="Paud Ar-Rahmah">Paud Ar-Rahmah</option>
+                    <option value="SDIT Ar-Rahmah">SDIT Ar-Rahmah</option>
+                    <option value="SMPIT Ar-Rahmah">SMPIT Ar-Rahmah</option>
+                    <option value="SMAIT Ar-Rahmah">SMAIT Ar-Rahmah</option>
+                </select>
+
+                <select id="student-subject" class="custom-input">
+                    <option value="" disabled selected>-- Pilih Kategori Guru --</option>
+                    <option value="Guru Al-Qur'an">Guru Al-Qur'an</option>
+                    <option value="Guru BK">Guru BK</option>
+                    <option value="Guru Kelas">Guru Kelas</option>
+                    <option value="Guru TK">Guru TK</option>
+                </select>
+
+                <div style="position: relative; width: 100%;">
+                    <input type="password" id="student-token" class="custom-input" placeholder="Masukkan Token / Password Tes" style="padding-right: 45px;">
+                    <span onclick="toggleLihatSandi()" style="position: absolute; right: 15px; top: 12px; cursor: pointer; color: #858796; font-size: 1.1rem; z-index: 10;">
+                        <i id="icon-mata" class="fas fa-eye"></i>
+                    </span>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="btn" style="background: #858796; color: white; flex: 1;" onclick="navigateTo('page-portal')">Kembali</button>
+                    <button id="btn-start-exam" onclick="startExam()" style="background: var(--gradient); color: white; padding: 12px; border-radius: 10px; font-weight: bold; border: none; cursor: pointer; flex: 2; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">MASUK UJIAN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-siswa-exam" class="page">
+        <header>
+            <h2 id="header-title" style="margin:0; font-size: 1rem;">Ujian Online</h2>
+            <div id="timer" style="font-weight: 600; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px;">90:00</div>
+        </header>
+
+        <div class="exam-container">
+            <main class="exam-card">
+                <div id="question-container">
+                    <span id="q-number" style="color: var(--primary); font-weight: bold; margin-bottom: 10px; display: block;">SOAL NOMOR 1</span>
+                    
+                    <div id="q-image-wrap" class="q-image-container">
+                        <img id="q-image" src="" alt="Gambar Soal">
+                    </div>
+
+                    <div class="question-text" id="q-text" dir="auto">Memuat soal...</div>
+                    
+                    <textarea id="answer-input" class="siswa-textarea" dir="auto" oninput="saveAnswer(); renderGrid()" placeholder="Ketik jawaban Anda di sini..."></textarea>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="btn btn-prev" id="btn-prev" onclick="changeQuestion(-1)">Sebelumnya</button>
+                    <button class="btn btn-flag" onclick="toggleFlag()"><i class="fas fa-flag"></i> Ragu</button>
+                    <button class="btn btn-next" id="btn-next" onclick="changeQuestion(1)">Selanjutnya</button>
+                </div>
+            </main>
+            
+            <aside class="sidebar">
+                <h4 style="margin:0 0 10px 0">Navigasi Soal</h4>
+                <div class="grid-nav" id="grid-nav"></div>
+                <button class="btn btn-submit" id="btn-submit-final" onclick="submitExam()">Selesai & Kirim</button>
+            </aside>
+        </div>
+    </div>
+
+    <div id="page-penilaian" class="page">
+        <div class="admin-container" style="max-width: 1100px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin: 0; color: #e67e22;"><i class="fas fa-star"></i> Rekap Hasil & Koreksi Nilai Calon Guru</h2>
+                <button class="btn" style="background: #858796; color: white;" onclick="navigateTo('page-admin')">Kembali ke Panel Soal</button>
+            </div>
+
+            <div style="background: #f8f9fc; padding: 20px; border-radius: 12px; margin-bottom: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end;">
+                <div>
+                    <label style="font-weight: 600; font-size: 0.85rem; color: #555;">Filter Jenis Guru:</label>
+                    <select id="grade-filter-mapel" class="custom-input" style="margin-bottom:0;" onchange="saringDataTabelHasil()">
+                        <option value="">-- Semua Guru --</option>
+                        <option value="Guru Al-Qur'an">Guru Al-Qur'an</option>
+                        <option value="Guru BK">Guru BK</option>
+                        <option value="Guru Kelas">Guru Kelas</option>
+                        <option value="Guru TK">Guru TK</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-weight: 600; font-size: 0.85rem; color: #555;">Filter Unit:</label>
+                    <select id="grade-filter-kelas" class="custom-input" style="margin-bottom:0;" onchange="saringDataTabelHasil()">
+                        <option value="">-- Semua Unit --</option>
+                        <option value="Paud Ar-Rahmah">Paud Ar-Rahmah</option>
+                        <option value="SDIT Ar-Rahmah">SDIT Ar-Rahmah</option>
+                        <option value="SMPIT Ar-Rahmah">SMPIT Ar-Rahmah</option>
+                        <option value="SMAIT Ar-Rahmah">SMAIT Ar-Rahmah</option>
+                    </select>
+                </div>
+                <div>
+                    <button id="btn-sync-nilai" class="btn" style="background: var(--primary); color: white; width: 100%; height: 45px;" onclick="tarikDataJawananSiswa()">
+                        <i class="fas fa-sync-alt"></i> Tarik / Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="score-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px; text-align: center;">No</th>
+                            <th>Nama Siswa</th>
+                            <th>Kelas</th>
+                            <th>Guru / Peran</th>
+                            <th style="width: 120px; text-align: center;">Nilai Akhir</th>
+                            <th style="width: 150px; text-align: center;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wadah-baris-nilai">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 30px; color: #858796;">
+                                <i class="fas fa-info-circle"></i> Silakan klik tombol <strong>Tarik / Refresh Data</strong> di atas untuk memuat hasil lembar jawaban siswa.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-nilai-siswa" class="modal-bg hidden">
+        <div class="modal-box">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                <div>
+                    <h3 id="modal-student-name" style="margin: 0; color: var(--primary);">Nama Siswa</h3>
+                    <span id="modal-student-meta" style="font-size: 0.85rem; color: #666;">Kelas • Guru / Peran</span>
+                </div>
+                <button onclick="tutupModalNilai()" style="background:none; border:none; font-size: 1.3rem; cursor: pointer; color: #aaa;"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="modal-body" id="modal-list-jawaban-esai"></div>
+            
+            <div style="border-top: 1px solid #eee; padding-top: 15px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <label style="font-weight: 600; color: #333;">Input Nilai Akhir:</label>
+                    <input type="number" id="input-nilai-akhir" class="custom-input" placeholder="0-100" style="width: 100px; margin-bottom: 0; text-align: center;">
+                </div>
+                <button id="btn-simpan-koreksi" class="btn" style="background: var(--success); color: white;" onclick="kirimNilaiKeCloud()">
+                    <i class="fas fa-save"></i> Simpan Nilai ke Sheets
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="global-footer">
+    &copy; 2026 SAS Online. Powered by <strong>Ar_Junior</strong>. All Rights Reserved.
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx_QnPvCBB7WLtQy0tfS1rPStZurUJkZiUj77lEaLarCnKXTrwB3CgVw_Z96DrGSsWv/exec";
+
+    const listSemuaKelas = [
+        "Paud Ar-Rahmah", "SDIT Ar-Rahmah", "SMPIT Ar-Rahmah", "SMAIT Ar-Rahmah"
+    ];
+
+    const KAMUS_SIMBOL_WORD = {
+        '\uF061': '&rarr;', '\uF0DF': '&larr;', '\uF03D': '=', '\uF0B1': '&plusmn;', 
+        '\uF0B9': '&ne;', '\uF0A3': '&le;', '\uF0B3': '&ge;', '\uF061': '&alpha;', 
+        '\uF062': '&beta;', '\uF071': '&theta;', '\uF070': '&pi;', '\uF0B0': '&deg;', 
+        '\uF0D7': '&times;', '\uF0B8': '&divide;', '\uF022': '&forall;', '\uF024': '&exist;',  
+        '\uF0CE': '&isin;', '\uF0C3': '&cap;', '\uF0C4': '&cup;', '\uF0A5': '&infin;'   
+    };
+
+    const PETA_PANGKAT_UNICODE = {
+        '⁰': '<sup>0</sup>', '¹': '<sup>1</sup>', '²': '<sup>2</sup>', '³': '<sup>3</sup>', '⁴': '<sup>4</sup>',
+        '⁵': '<sup>5</sup>', '⁶': '<sup>6</sup>', '⁷': '<sup>7</sup>', '⁸': '<sup>8</sup>', '⁹': '<sup>9</sup>',
+        '⁺': '<sup>+</sup>', '⁻': '<sup>-</sup>', '⁼': '<sup>=</sup>', '⁽': '<sup>(</sup>', '⁾': '<sup>)</sup>',
+        'ⁿ': '<sup>n</sup>'
+    };
+
+    // --- DETEKSI KETUKAN GANDA PADA TOPI TOGA (AKSES UTAMA ADMIN) ---
+    let waktuKetukanTerakhirToga = 0;
+    function deteksiKetukGandaToga() {
+        const waktuSekarang = new Date().getTime();
+        const selisihWaktu = waktuSekarang - waktuKetukanTerakhirToga;
+        
+        if (selisihWaktu < 300 && selisihWaktu > 0) {
+            authAdmin(); // Langsung memicu otentikasi admin bawaan
+        }
+        waktuKetukanTerakhirToga = waktuSekarang;
+    }
+
+    function bersihkanSimbolWord(teksMentah) {
+        let hasilPembersihan = teksMentah;
+        for (let karakterKunci in KAMUS_SIMBOL_WORD) {
+            const ekspresiReguler = new RegExp(karakterKunci, 'g');
+            hasilPembersihan = hasilPembersihan.replace(ekspresiReguler, KAMUS_SIMBOL_WORD[karakterKunci]);
+        }
+        for (let karakterPangkat in PETA_PANGKAT_UNICODE) {
+            const ekspresiReguler = new RegExp(karakterPangkat, 'g');
+            hasilPembersihan = hasilPembersihan.replace(ekspresiReguler, PETA_PANGKAT_UNICODE[karakterPangkat]);
+        }
+        return hasilPembersihan;
+    }
+
+    function navigateTo(pageId) {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== ENGINE JS: PANEL ADMIN INPUT ====================
+    function authAdmin() {
+        const pass = prompt("Masukkan Password Keamanan Admin:", "");
+        if (pass === "ar123") {
+            navigateTo('page-admin');
+            document.querySelectorAll('.admin-class-checkbox').forEach(cb => cb.checked = false);
+            document.getElementById('list-soal').innerHTML = "";
+            document.getElementById('action-buttons').style.display = 'none';
+            refreshMonitoringPanel();
+        } else if (pass !== null) {
+            alert("Password Salah! Akses ditolak.");
+        }
+    }
+
+    async function refreshMonitoringPanel() {
+        const mapelAktif = document.getElementById('admin-subject').value;
+        document.getElementById('text-mapel-aktif').innerText = mapelAktif;
+        
+        const gridContainer = document.getElementById('monitor-grid-container');
+        gridContainer.innerHTML = `<div style="padding:10px; color:#888;"><i class="fas fa-spinner fa-spin"></i> Memuat status bank soal dari server cloud...</div>`;
+
+        try {
+            const res = await fetch(`${SCRIPT_URL}?checkStatus=true&mapel=${encodeURIComponent(mapelAktif)}`);
+            const statusMap = await res.json();
+
+            gridContainer.innerHTML = "";
+
+            listSemuaKelas.forEach(kelas => {
+                const jumlahSoal = statusMap[kelas] || 0;
+                const isTerisi = jumlahSoal > 0;
+
+                const card = document.createElement('div');
+                card.className = `monitor-card ${isTerisi ? 'filled' : 'empty'}`;
+                
+                card.innerHTML = `
+                    <div class="class-info">
+                        <span class="class-name">${kelas}</span>
+                        <span class="status-badge ${isTerisi ? 'yes' : 'no'}">
+                            <i class="fas ${isTerisi ? 'fa-check-circle' : 'fa-times-circle'}"></i> 
+                            ${isTerisi ? `${jumlahSoal} Soal Aktif` : 'Belum Ada Soal'}
+                        </span>
+                    </div>
+                    ${isTerisi ? `<button class="btn-view-draf" onclick="bukaDrafSpesifik('${kelas}', '${mapelAktif}')" title="Buka & Edit Soal Kelas Ini"><i class="fas fa-folder-open"></i> Buka</button>` : ''}
+                `;
+                gridContainer.appendChild(card);
+            });
+        } catch (err) {
+            gridContainer.innerHTML = `<div style="padding:10px; color:var(--danger);"><i class="fas fa-exclamation-triangle"></i> Gagal terhubung ke Cloud server. Periksa jaringan Anda.</div>`;
+        }
+    }
+
+    function kosongkanLembarMapelAktif() {
+        const mapelAktif = document.getElementById('admin-subject').value;
+        if(confirm(`Apakah Anda yakin ingin mengosongkan seluruh input soal pada kategori [ ${mapelAktif} ] di halaman ini?\n\nLangkah ini dilakukan agar Anda bisa memasukkan atau mengimpor ulang soal baru.`)) {
+            document.getElementById('list-soal').innerHTML = "";
+            document.getElementById('action-buttons').style.display = 'none';
+            document.getElementById('upload-area').style.display = 'none';
+            document.querySelectorAll('.admin-class-checkbox').forEach(cb => cb.checked = false);
+        }
+    }
+
+    async function bukaDrafSpesifik(kelas, mapel) {
+        if (confirm(`Apakah Anda ingin memuat draf soal dari server untuk kelas [${kelas}] ke lembar kerja untuk diedit?`)) {
+            const btnLoad = document.getElementById('btn-load-cloud');
+            btnLoad.disabled = true;
+            btnLoad.innerText = "⏳ Mengunduh Soal dari Cloud...";
+
+            try {
+                const res = await fetch(`${SCRIPT_URL}?kelas=${encodeURIComponent(kelas)}&mapel=${encodeURIComponent(mapel)}`);
+                const list = await res.json();
+
+                document.querySelectorAll('.admin-class-checkbox').forEach(cb => {
+                    cb.checked = (cb.value === kelas);
+                });
+
+                document.getElementById('list-soal').innerHTML = "";
+                
+                if(list && list.length > 0) {
+                    list.forEach(item => tambahSoalManual(item.text, item.image));
+                    document.getElementById('action-buttons').style.display = 'flex';
+                    document.getElementById('list-soal').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert("Tidak ada data soal yang ditemukan di server.");
+                }
+            } catch(e) {
+                alert("Gagal mengunduh draf soal dari server.");
+            } finally {
+                btnLoad.disabled = false;
+                btnLoad.innerText = "🔍 Muat Draf Terakhir dari Server (Dari Kelas Tercentang Pertama)";
+            }
+        }
+    }
+
+    function showUploadSection() {
+        document.getElementById('upload-area').style.display = 'block';
+    }
+
+    function pemicuPilihFileWord() {
+        const fileInput = document.getElementById('word-file');
+        fileInput.value = ""; 
+        fileInput.click();
+    }
+
+    async function importDariWord(input) {
+        const file = input.files[0];
+        if (!file) return;
+
+        document.getElementById('list-soal').innerHTML = "";
+
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+            const options = {
+                styleMap: [
+                    "sup => sup", "sub => sub", "b => strong", "i => em"
+                ],
+                convertImage: mammoth.images.imgElement(function(image) {
+                    return image.read("base64").then(imgBuffer => {
+                        return { src: `data:${image.contentType};base64,${imgBuffer}` };
+                    });
+                })
+            };
+
+            try {
+                const result = await mammoth.convertToHtml({arrayBuffer: e.target.result}, options);
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = result.value;
+                
+                const paragraphs = tempDiv.querySelectorAll('p');
+                let count = 0;
+                
+                paragraphs.forEach(p => {
+                    let teksHTML = p.innerHTML.trim();
+                    if (p.innerText.trim().length > 3 || p.querySelector('img')) {
+                        const imgSrc = p.querySelector('img') ? p.querySelector('img').src : "";
+                        let teksBersih = teksHTML.replace(/<img[^>]*>/g, "");
+                        teksBersih = bersihkanSimbolWord(teksBersih);
+                        tambahSoalManual(teksBersih, imgSrc);
+                        count++;
+                    }
+                });
+                
+                if(count > 0) {
+                    document.getElementById('action-buttons').style.display = 'flex';
+                }
+            } catch (err) { 
+                alert("Gagal mengurai file Word."); 
+            }
+        };
+        reader.readAsArrayBuffer(file);
+        input.value = "";
+    }
+
+    function tambahSoalManual(isi = "", imgSrc = "") {
+        const container = document.getElementById('list-soal');
+        const id = Date.now() + Math.random();
+        const div = document.createElement('div');
+        div.className = 'input-group';
+        div.id = `group-${id}`;
+        
+        div.innerHTML = `
+            <span class="remove-soal" onclick="document.getElementById('group-${id}').remove()">Hapus</span>
+            <label style="font-weight:bold; margin-bottom:5px; display:block;">Isi Teks Soal :</label>
+            <textarea class="admin-textarea soal-text" id="textarea-${id}" dir="auto" placeholder="Tulis instruksi soal...">${isi}</textarea>
+            
+            <label style="font-weight:bold; font-size:0.85rem; color:#555; display:block; margin-top:5px;">Tampilan Soal Siswa (Live Preview):</label>
+            <div class="admin-soal-preview" id="live-preview-${id}">${isi}</div>
+            
+            <div style="margin-top: 10px;">
+                <input type="file" accept="image/*" onchange="handleManualImage(this, '${id}')" style="font-size: 0.7rem; display: block; margin: 5px 0;">
+                <img id="view-${id}" class="img-preview" src="${imgSrc}" style="${imgSrc ? 'display:block' : ''}">
+                <input type="hidden" class="soal-img-val" value="${imgSrc}">
+            </div>
+        `;
+        container.appendChild(div);
+
+        const targetTextarea = document.getElementById(`textarea-${id}`);
+        
+        targetTextarea.addEventListener('input', function() {
+            let teksNormal = bersihkanSimbolWord(this.value);
+            if(teksNormal !== this.value) {
+                this.value = teksNormal;
+            }
+            perbaruiKotakPratinjau(id, this.value);
+        });
+
+        targetTextarea.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const teksSalin = (e.clipboardData || window.clipboardData).getData('text');
+            const teksBersihWord = bersihkanSimbolWord(teksSalin);
+            
+            const posisiKursorAwal = this.selectionStart;
+            const posisiKursorAkhir = this.selectionEnd;
+            
+            this.value = this.value.substring(0, posisiKursorAwal) + teksBersihWord + this.value.substring(posisiKursorAkhir);
+            this.selectionStart = this.selectionEnd = posisiKursorAwal + teksBersihWord.length;
+            
+            perbaruiKotakPratinjau(id, this.value);
+        });
+
+        document.getElementById('action-buttons').style.display = 'flex';
+    }
+
+    function perbaruiKotakPratinjau(id, kodeTeks) {
+        document.getElementById(`live-preview-${id}`).innerHTML = kodeTeks;
+    }
+
+    function handleManualImage(input, id) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById(`view-${id}`).src = e.target.result;
+                document.getElementById(`view-${id}`).style.display = 'block';
+                document.getElementById(`group-${id}`).querySelector('.soal-img-val').value = e.target.result;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function clearAllAdmin() { 
+        if(confirm("Apakah Anda yakin ingin mengosongkan lembar ini?")) {
+            document.getElementById('list-soal').innerHTML = ""; 
+        }
+    }
+
+    function getSelectedClasses() {
+        const checkedBoxes = document.querySelectorAll('.admin-class-checkbox:checked');
+        const kelasTerpilih = [];
+        checkedBoxes.forEach(cb => kelasTerpilih.push(cb.value));
+        return kelasTerpilih;
+    }
+
+    async function muatDrafBerdasarkanCentangPertama() {
+        const kelasTerpilih = getSelectedClasses();
+        const TargetMapel = document.getElementById('admin-subject').value;
+        
+        if (kelasTerpilih.length === 0) {
+            return alert("Silakan centang minimal satu kelas terlebih dahulu!");
+        }
+        
+        const kelasPertama = kelasTerpilih[0];
+        const btnLoad = document.getElementById('btn-load-cloud');
+        
+        btnLoad.disabled = true;
+        btnLoad.innerText = "⏳ Menarik data...";
+        document.getElementById('list-soal').innerHTML = "";
+
+        try {
+            const res = await fetch(`${SCRIPT_URL}?kelas=${encodeURIComponent(kelasPertama)}&mapel=${encodeURIComponent(TargetMapel)}`);
+            const list = await res.json();
+            
+            if(list && list.length > 0) {
+                list.forEach(item => tambahSoalManual(item.text, item.image));
+                document.getElementById('action-buttons').style.display = 'flex';
+                alert(`Draf soal dari server untuk kelas [${kelasPertama}] - [${TargetMapel}] berhasil dimuat.`);
+            } else {
+                document.getElementById('action-buttons').style.display = 'none';
+                alert(`Belum ada draf soal tersimpan di server untuk kelas [${kelasPertama}] - [${TargetMapel}].`);
+            }
+        } catch(e) {
+            alert("Gagal memuat data dari database server.");
+        } finally {
+            btnLoad.disabled = false;
+            btnLoad.innerText = "🔍 Muat Draf Terakhir dari Server (Dari Kelas Tercentang Pertama)";
+        }
+    }
+
+    async function simpanKeCloudMultiple() {
+        const kelasTerpilih = getSelectedClasses();
+        const TargetMapel = document.getElementById('admin-subject').value;
+        const groups = document.querySelectorAll('.input-group');
+        const btnSave = document.getElementById('btn-save-soal-cloud');
+
+        if (kelasTerpilih.length === 0) {
+            return alert("GAGAL SIMPAN! Anda belum memilih atau mencentang kelas target.");
+        }
+
+        const arraySoalBaru = [];
+        groups.forEach((group, index) => {
+            const text = group.querySelector('.soal-text').value;
+            const image = group.querySelector('.soal-img-val').value;
+            arraySoalBaru.push({ id: index + 1, text: text, image: image });
+        });
+
+        if (groups.length === 0) {
+            if(!confirm(`Apakah Anda yakin ingin MENGOSONGKAN/MENGHAPUS bank soal [${TargetMapel}] di server untuk semua kelas terpilih?`)) return;
+        }
+
+        btnSave.disabled = true;
+        btnSave.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Memproses Penyimpanan Cloud Database...";
+
+        try {
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify({
+                    action: "simpanSoal",
+                    kelas: kelasTerpilih,
+                    mapel: TargetMapel,
+                    soal: arraySoalBaru
+                })
+            });
+
+            alert(`BERHASIL INTEGRASI CLOUD!\nSoal baru kategori [${TargetMapel}] sukses disimpan ke Google Sheets.`);
+            
+            refreshMonitoringPanel(); 
+            document.getElementById('list-soal').innerHTML = "";
+            document.getElementById('action-buttons').style.display = 'none';
+            document.getElementById('upload-area').style.display = 'none';
+            document.querySelectorAll('.admin-class-checkbox').forEach(cb => cb.checked = false);
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        } catch(e) {
+            alert("Koneksi gagal atau ukuran paket file gambar soal terlalu besar melewati batas limit.");
+        } finally {
+            btnSave.disabled = false;
+            btnSave.innerHTML = "💾 Simpan & Terapkan Soal ";
+        }
+    }
+
+    // ==================== ENGINE JS: RUANG UJIAN SISWA ====================
+    let questions = [];
+    let userAnswers = [];
+    let flagged = [];
+    let currentIdx = 0;
+    let timeLeft = 90 * 60; 
+    let studentData = { nama: "", kelas: "", mapel: "" };
+
+    async function startExam() {
+        const name = document.getElementById('student-name').value;
+        const cls = document.getElementById('student-class').value;
+        const subj = document.getElementById('student-subject').value;
+        const token = document.getElementById('student-token').value; 
+        const btnStart = document.getElementById('btn-start-exam');
+
+        if (!name || !cls || !subj || !token) return alert("Silakan lengkapi data diri dan masukkan Token Ujian!");
+
+        btnStart.disabled = true;
+        btnStart.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Memverifikasi Token...";
+
+        try {
+            const tokenCheckUrl = `${SCRIPT_URL}?cekToken=true&mapel=${encodeURIComponent(subj)}&token=${encodeURIComponent(token)}`;
+            const tokenResponse = await fetch(tokenCheckUrl);
+            const tokenResult = await tokenResponse.json();
+
+            if (!tokenResult.valid) {
+                alert("Token/Password Tes Salah! Silakan periksa kembali atau hubungi pengawas ruangan.");
+                btnStart.disabled = false;
+                btnStart.innerText = "MASUK UJIAN";
+                return;
+            }
+
+            btnStart.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Memuat Soal ...";
+            const response = await fetch(`${SCRIPT_URL}?kelas=${encodeURIComponent(cls)}&mapel=${encodeURIComponent(subj)}`);
+            const soalCloud = await response.json();
+
+            if (!soalCloud || soalCloud.length === 0) {
+                alert(`Ujian belum siap! Guru belum menyimpan soal untuk Kelas: ${cls} - Kategori: ${subj} ke server cloud.`);
+                btnStart.disabled = false;
+                btnStart.innerText = "MASUK UJIAN";
+                return;
+            }
+
+            questions = soalCloud;
+            userAnswers = new Array(questions.length).fill("");
+            flagged = new Array(questions.length).fill(false);
+            studentData = { nama: name, kelas: cls, mapel: subj };
+
+            navigateTo('page-siswa-exam');
+            document.getElementById('header-title').innerText = `${studentData.mapel} | ${studentData.nama} (${studentData.kelas})`;
+            
+            initExamEngine();
+        } catch(err) {
+            alert("Gagal memuat soal. Jaringan terputus atau server tidak merespons.");
+            btnStart.disabled = false;
+            btnStart.innerText = "MASUK UJIAN";
+        }
+    }
+
+    function initExamEngine() {
+        currentIdx = 0;
+        renderGrid();
+        showQuestion();
+        
+        const intervalTimer = setInterval(() => {
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) {
+                clearInterval(intervalTimer);
+                submitExam(true);
+            }
+            timeLeft--;
+        }, 1000);
+    }
+
+    function showQuestion() {
+        const q = questions[currentIdx];
+        const qWrap = document.getElementById('q-image-wrap');
+        const qImg = document.getElementById('q-image');
+
+        document.getElementById('q-number').innerText = `SOAL NOMOR ${currentIdx + 1}`;
+        document.getElementById('q-text').innerHTML = q.text; 
+        document.getElementById('answer-input').value = userAnswers[currentIdx];
+
+        if (q.image && q.image.trim() !== "") {
+            qImg.src = q.image;
+            qWrap.style.display = 'block';
+        } else {
+            qWrap.style.display = 'none';
+            qImg.src = "";
+        }
+
+        document.getElementById('btn-prev').disabled = (currentIdx === 0);
+        document.getElementById('btn-next').innerText = (currentIdx === questions.length - 1) ? "Selesai" : "Selanjutnya";
+        
+        updateHighlight();
+    }
+
+    function saveAnswer() {
+        userAnswers[currentIdx] = document.getElementById('answer-input').value;
+    }
+
+    function changeQuestion(step) {
+        saveAnswer();
+        if (currentIdx + step >= 0 && currentIdx + step < questions.length) {
+            currentIdx += step;
+            showQuestion();
+            renderGrid();
+        } else if (currentIdx + step === questions.length) {
+            submitExam();
+        }
+    }
+
+    function toggleFlag() {
+        flagged[currentIdx] = !flagged[currentIdx];
+        renderGrid();
+    }
+
+    function updateHighlight() {
+        document.querySelectorAll('.grid-item').forEach((el, i) => {
+            el.classList.toggle('active', i === currentIdx);
+        });
+    }
+
+    function renderGrid() {
+        const grid = document.getElementById('grid-nav');
+        grid.innerHTML = "";
+        questions.forEach((_, i) => {
+            const div = document.createElement('div');
+            const answered = userAnswers[i] && userAnswers[i].trim() !== "";
+            div.className = `grid-item ${answered ? 'answered' : ''} ${flagged[i] ? 'flagged' : ''} ${i === currentIdx ? 'active' : ''}`;
+            div.innerText = i + 1;
+            div.onclick = () => { saveAnswer(); currentIdx = i; showQuestion(); renderGrid(); };
+            grid.appendChild(div);
+        });
+    }
+
+    async function submitExam(auto = false) {
+        saveAnswer();
+        const btn = document.getElementById('btn-submit-final');
+
+        const belumDijawab = userAnswers
+            .map((ans, i) => (ans.trim() === "" ? i + 1 : null))
+            .filter(n => n !== null);
+
+        if (!auto && belumDijawab.length > 0) {
+            alert(`Anda belum mengisi nomor: [ ${belumDijawab.join(", ")} ]. \nSemua soal wajib diisi sebelum mengirim!`);
+            currentIdx = belumDijawab[0] - 1;
+            showQuestion();
+            renderGrid();
+            return;
+        }
+
+        if (!auto) {
+            if (!confirm("Yakin ingin mengumpulkan jawaban sekarang?")) return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Mengirim...";
+
+        try {
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify({
+                    nama: studentData.nama,
+                    kelas: studentData.kelas,
+                    mapel: studentData.mapel,
+                    jawaban: userAnswers
+                })
+            });
+
+            alert("Jawaban Berhasil Terkirim !");
+            window.location.reload();
+        } catch (e) {
+            alert("Terjadi gangguan jaringan, namun data dicoba dikirim kembali.");
+            window.location.reload();
+        }
+    }
+
+    function toggleLihatSandi() {
+        const inputToken = document.getElementById('student-token');
+        const iconMata = document.getElementById('icon-mata');
+        
+        if (inputToken.type === "password") {
+            inputToken.type = "text";
+            iconMata.className = "fas fa-eye-slash";
+        } else {
+            inputToken.type = "password";
+            iconMata.className = "fas fa-eye";
+        }
+    }
+
+    // ==================== ENGINE JS: PANEL PENILAIAN GURU ====================
+    let databaseHasilSiswa = [];
+    let indeksSiswaAktifDinilai = null;
+
+    function bukaHalamanPenilaianLangsung() {
+        navigateTo('page-penilaian');
+        databaseHasilSiswa = [];
+        document.getElementById('wadah-baris-nilai').innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 30px; color: #858796;">
+                    <i class="fas fa-info-circle"></i> Silakan klik tombol <strong>Tarik / Refresh Data</strong> untuk mengunduh jawaban siswa.
+                </td>
+            </tr>`;
+    }
+
+    async function tarikDataJawananSiswa() {
+        const btnSync = document.getElementById('btn-sync-nilai');
+        btnSync.disabled = true;
+        btnSync.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menghubungi Cloud Spreadsheet...`;
+        
+        document.getElementById('wadah-baris-nilai').innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 30px; color: #858796;">
+                    <i class="fas fa-spinner fa-spin"></i> Mengunduh rekap lembar jawaban siswa seluruh angkatan...
+                </td>
+            </tr>`;
+
+        try {
+            const res = await fetch(`${SCRIPT_URL}?ambilHasil=true`);
+            databaseHasilSiswa = await res.json();
+            saringDataTabelHasil();
+        } catch(err) {
+            alert("Gagal memuat rekap jawaban.");
+            document.getElementById('wadah-baris-nilai').innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 30px; color: var(--danger);">
+                        <i class="fas fa-exclamation-triangle"></i> Gagal terhubung ke server cloud.
+                    </td>
+                </tr>`;
+        } finally {
+            btnSync.disabled = false;
+            btnSync.innerHTML = `<i class="fas fa-sync-alt"></i> Tarik / Refresh Data`;
+        }
+    }
+
+    function saringDataTabelHasil() {
+        const filterMapel = document.getElementById('grade-filter-mapel').value;
+        const filterKelas = document.getElementById('grade-filter-kelas').value;
+        const tbody = document.getElementById('wadah-baris-nilai');
+        
+        tbody.innerHTML = "";
+        let nomorUrut = 1;
+
+        databaseHasilSiswa.forEach((siswa, indexOriginal) => {
+            if (filterMapel && siswa.mapel !== filterMapel) return;
+            if (filterKelas && siswa.kelas !== filterKelas) return;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td style="text-align: center; font-weight: bold;">${nomorUrut++}</td>
+                <td style="font-weight: 500; color: #333;">${siswa.nama}</td>
+                <td><span style="background: #e3e6f0; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">${siswa.kelas}</span></td>
+                <td>${siswa.mapel}</td>
+                <td style="text-align: center; font-weight: bold; color: var(--primary); font-size: 1.1rem;">${siswa.nilai || '-'}</td>
+                <td style="text-align: center;">
+                    <button class="btn" style="background: #e67e22; color:white; font-size:0.8rem; padding: 6px 12px;" onclick="bukaModalNilai(${indexOriginal})">
+                        <i class="fas fa-search"></i> Periksa Jawaban
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        if (tbody.innerHTML === "") {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 30px; color: #858796;">
+                        Tidak ditemukan data siswa yang cocok dengan filter yang Anda pilih.
+                    </td>
+                </tr>`;
+        }
+    }
+
+    function bukaModalNilai(index) {
+        indeksSiswaAktifDinilai = index;
+        const siswa = databaseHasilSiswa[index];
+        
+        document.getElementById('modal-student-name').innerText = siswa.nama;
+        document.getElementById('modal-student-meta').innerText = `${siswa.kelas}  •  Kategori ${siswa.mapel}`;
+        
+        const boxJawaban = document.getElementById('modal-list-jawaban-esai');
+        boxJawaban.innerHTML = `<div style="padding:10px; color:#888;"><i class="fas fa-spinner fa-spin"></i> Mencocokkan dengan Soal Asli...</div>`;
+
+        const mapelSiswa = siswa.mapel;
+        const kelasSiswa = siswa.kelas;
+
+        fetch(`${SCRIPT_URL}?kelas=${encodeURIComponent(kelasSiswa)}&mapel=${encodeURIComponent(mapelSiswa)}`)
+            .then(res => res.json())
+            .then(listSoalAsli => {
+                boxJawaban.innerHTML = "";
+                
+                if (siswa.jawaban && Array.isArray(siswa.jawaban)) {
+                    siswa.jawaban.forEach((jaw, i) => {
+                        const item = document.createElement('div');
+                        item.className = 'jawaban-container-box';
+                        item.style.borderLeft = '5px solid #4e73df'; 
+                        
+                        const soalAsli = (listSoalAsli && listSoalAsli[i]) ? listSoalAsli[i].text : `<span style="color:#d1d3e2; font-style:italic;">Teks soal asli tidak ditemukan di BankSoal</span>`;
+                        const gambarSoal = (listSoalAsli && listSoalAsli[i] && listSoalAsli[i].image) ? listSoalAsli[i].image : "";
+                        
+                        item.innerHTML = `
+                            <div class="number-badge">Pertanyaan & Jawaban Nomor ${i+1}</div>
+                            
+                            <div style="background: #ffffff; padding: 12px; border-radius: 8px; border: 1px dashed #cbd5e1; margin-bottom: 10px;">
+                                <strong style="color: #4e73df; font-size: 0.85rem; display: block; margin-bottom: 4px;"><i class="fas fa-question-circle"></i> SOAL ASLI GURU:</strong>
+                                <div style="font-size: 0.95rem; color: #334155; white-space: pre-wrap;">${soalAsli}</div>
+                                ${gambarSoal ? `<img src="${gambarSoal}" style="max-width:200px; display:block; margin-top:8px; border-radius:5px; border:1px solid #ddd;">` : ''}
+                            </div>
+                            
+                            <div style="background: #f1f5f9; padding: 12px; border-radius: 8px;">
+                                <strong style="color: #1cc88a; font-size: 0.85rem; display: block; margin-bottom: 4px;"><i class="fas fa-user-edit"></i> JAWABAN SISWA:</strong>
+                                <div style="font-size: 1rem; color: #0f172a; white-space: pre-wrap;">${jaw ? jaw : '<em style="color:#94a3b8;">(Siswa mengosongkan jawaban ini)</em>'}</div>
+                            </div>
+                        `;
+                        boxJawaban.appendChild(item);
+                    });
+                } else {
+                    boxJawaban.innerHTML = `<div class="jawaban-container-box"><div style="color:var(--danger)">Format jawaban rusak atau tidak tersedia.</div></div>`;
+                }
+            })
+            .catch(err => {
+                boxJawaban.innerHTML = `<div class="jawaban-container-box"><div style="color:var(--danger)"><i class="fas fa-exclamation-triangle"></i> Gagal mencocokkan soal asli. Menampilkan jawaban siswa saja.</div></div>`;
+                if (siswa.jawaban && Array.isArray(siswa.jawaban)) {
+                    siswa.jawaban.forEach((jaw, i) => {
+                        const item = document.createElement('div');
+                        item.className = 'jawaban-container-box';
+                        item.innerHTML = `
+                            <div class="number-badge">Nomor Soal ${i+1}</div>
+                            <div style="white-space: pre-wrap;">${jaw ? jaw : '<em style="color:#adb5bd;">(Siswa mengosongkan jawaban ini)</em>'}</div>
+                        `;
+                        boxJawaban.appendChild(item);
+                    });
+                }
+            });
+
+        document.getElementById('input-nilai-akhir').value = siswa.nilai || "";
+        document.getElementById('modal-nilai-siswa').classList.remove('hidden');
+    }
+
+    function tutupModalNilai() {
+        document.getElementById('modal-nilai-siswa').classList.add('hidden');
+        indeksSiswaAktifDinilai = null;
+    }
+
+    async function kirimNilaiKeCloud() {
+        if (indeksSiswaAktifDinilai === null) return;
+        
+        const siswa = databaseHasilSiswa[indeksSiswaAktifDinilai];
+        const inputNilai = document.getElementById('input-nilai-akhir').value;
+        const btnSimpan = document.getElementById('btn-simpan-koreksi');
+
+        if (inputNilai === "") return alert("Isi nilai terlebih dahulu!");
+
+        btnSimpan.disabled = true;
+        btnSimpan.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menyimpan...`;
+
+        try {
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify({
+                    action: "simpanNilai",
+                    nama: siswa.nama,
+                    kelas: siswa.kelas,
+                    mapel: siswa.mapel,
+                    nilai: inputNilai
+                })
+            });
+
+            databaseHasilSiswa[indeksSiswaAktifDinilai].nilai = inputNilai;
+            saringDataTabelHasil();
+            
+            alert(`Nilai untuk ${siswa.nama} berhasil disimpan ke Spreadsheet!`);
+            tutupModalNilai();
+        } catch(e) {
+            alert("Gagal mengintegrasikan nilai ke cloud spreadsheet.");
+        } finally {
+            btnSimpan.disabled = false;
+            btnSimpan.innerHTML = `<i class="fas fa-save"></i> Simpan Nilai ke Sheets`;
+        }
+    }
+</script>
+</body>
+</html>
